@@ -36,9 +36,6 @@ def get_company_by_cif(cif):
     """Searches for a company by CIF using the peviitor API."""
     url = f"{API_BASE_URL}/firme/company/?cif={cif}"
     res = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
-    if res.status_code == 404 and "no jobs" in res.text.lower():
-        # the API answers 404 {"error": "No jobs for CIF ..."} for a company that has no jobs yet
-        return {"numFound": 0, "docs": []}
     if res.status_code != 200:
         raise RuntimeError(f"API company search error: {res.status_code}")
     data = res.json()
@@ -86,6 +83,9 @@ def query_solr(cif):
     """Queries jobs from Solr by company CIF via the peviitor API."""
     url = f"{API_BASE_URL}/scraper/jobs/?cif={cif}&rows=500"
     res = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
+    if res.status_code == 404 and "no jobs" in res.text.lower():
+        # the API answers 404 {"error": "No jobs for CIF ..."} for a company that has no jobs yet
+        return {"numFound": 0, "docs": []}
     if res.status_code != 200:
         raise RuntimeError(f"API jobs query error: {res.status_code} - {res.text}")
     data = res.json()
