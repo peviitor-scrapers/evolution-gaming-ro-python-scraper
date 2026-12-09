@@ -8,17 +8,9 @@
 | Brand | EVOLUTION |
 | Website | https://www.evolution.com |
 | Career | https://careers.evolution.com/romania/en/ |
-| LastScraped | 2026-12-08 |
+| LastScraped | 2026-12-09 |
 
-## Jobs (6)
-
-### Talent Acquisition Specialist
-
-- **URL**: [https://careers.evolution.com/job/744000154654507/](https://careers.evolution.com/job/744000154654507/)
-- **Location**: Bucuresti
-- **Work Mode**: on-site
-- **Tags**: Human Resources
-- **Status**: scraped
+## Jobs (5)
 
 ### Senior Talent Acquisition Specialist
 
@@ -61,4 +53,4 @@
 - **Status**: scraped
 
 ---
-_Generated at 2026-12-08T18:01:02Z_
+_Generated at 2026-12-09T20:30:01Z_
